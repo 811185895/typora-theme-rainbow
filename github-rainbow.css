@@ -1,0 +1,176 @@
+/* ============================================================
+   Typora 主题：彩虹活力 (Rainbow)
+   基于官方 GitHub 主题扩展，为标题层级 / 大纲 / 引用 / 代码 / 表格
+   赋予协调配色。在 [主题] 菜单切换。
+   ============================================================ */
+/* 彩虹活力 — 阳光明媚风格
+   标题：玫红→琥珀→暖橘→春绿→天蓝→紫罗兰（暖→冷光谱）
+   正文元素：金黄/琥珀/鹅黄暖调统一   加粗：深赤陶 */
+:root {
+    --side-bar-bg-color: #FFFBF5; --control-text-color: #8a9099;
+    --text-color: #2B2F33; --bg-color: #ffffff; --selection-bg: #FEF3C7;
+    --h1-color: #DB2777; --h2-color: #CA8A04; --h3-color: #E2711D;
+    --h4-color: #16A34A; --h5-color: #0EA5E9; --h6-color: #6D28D9;
+    --link-color: #0EA5E9; --accent: #E2711D; --marker-color: #F59E0B;
+    --strong-color: #9A3412; --em-color: #D97706;
+    --quote-border: #F59E0B; --quote-bg: #FFFBEB; --quote-text: #78570A;
+    --hr-color: #FDE68A; --border-soft: #F3E8D0;
+    --table-border: #F3E8D0; --table-stripe: #FFFDF7; --table-head-bg: #FEF3C7; --table-head-color: #B45309;
+    --code-color: #B45309; --code-bg: #FEF3C7; --code-border: #FDE68A; --fence-bg: #FFFDF7;
+    --meta-bg: #FFFBEB; --outline-hover: #FEF9EE;
+}
+@media print { html { font-size: 13px; } pre { page-break-inside: avoid; word-wrap: break-word; } }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+    font-family: "Open Sans","PingFang SC","Microsoft YaHei","Helvetica Neue",Helvetica,Arial,"Segoe UI Emoji","Segoe UI",sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.7;
+}
+
+#write { max-width: 860px; margin: 0 auto; padding: 30px; padding-bottom: 100px; }
+@media only screen and (min-width: 1400px) { #write { max-width: 1024px; } }
+@media only screen and (min-width: 1800px) { #write { max-width: 1200px; } }
+#write > ul:first-child, #write > ol:first-child { margin-top: 30px; }
+
+::selection { background: var(--selection-bg); }
+
+a { color: var(--link-color); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===================  HEADINGS (body)  =================== */
+h1,h2,h3,h4,h5,h6 {
+    position: relative;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: text;
+}
+h1 {
+    font-size: 2.2em; line-height: 1.2;
+    color: var(--h1-color);
+    padding-bottom: .3em;
+    border-bottom: 3px solid var(--h1-color);
+}
+h2 {
+    font-size: 1.72em; line-height: 1.25;
+    color: var(--h2-color);
+    padding-bottom: .24em;
+    border-bottom: 2px solid var(--border-soft);
+}
+h3 {
+    font-size: 1.42em;
+    color: var(--h3-color);
+    border-left: 5px solid var(--h3-color);
+    padding-left: 12px;
+}
+h4 {
+    font-size: 1.2em;
+    color: var(--h4-color);
+    border-left: 4px solid var(--h4-color);
+    padding-left: 10px;
+}
+h5 { font-size: 1.05em; color: var(--h5-color); }
+h6 { font-size: 1em; color: var(--h6-color); }
+
+strong, b { color: var(--strong-color); }
+em, i { color: var(--em-color); }
+
+p, blockquote, ul, ol, dl, table { margin: 0.85em 0; }
+li > ol, li > ul { margin: 0 0; }
+ul, ol { padding-left: 28px; }
+li::marker { color: var(--marker-color); }
+
+blockquote {
+    border-left: 4px solid var(--quote-border);
+    background-color: var(--quote-bg);
+    padding: 8px 16px;
+    color: var(--quote-text);
+    border-radius: 0 4px 4px 0;
+}
+blockquote blockquote { padding-right: 0; }
+
+hr { height: 2px; padding: 0; margin: 24px 0; background-color: var(--hr-color); border: 0 none; overflow: hidden; box-sizing: content-box; }
+
+/* ===================  TABLES  =================== */
+table { padding: 0; word-break: initial; border-collapse: collapse; }
+table tr { border: 1px solid var(--table-border); margin: 0; padding: 0; }
+table tr:nth-child(2n) { background-color: var(--table-stripe); }
+thead { background-color: var(--table-head-bg); }
+table th { color: var(--table-head-color); font-weight: 700; border: 1px solid var(--table-border); margin: 0; padding: 8px 13px; }
+table td { border: 1px solid var(--table-border); margin: 0; padding: 8px 13px; }
+
+/* ===================  CODE  =================== */
+code, tt {
+    color: var(--code-color);
+    background-color: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-size: 0.9em;
+    font-family: "JetBrains Mono","Cascadia Code","Fira Code","Consolas",monospace;
+}
+.md-fences {
+    color: var(--text-color);
+    border: 1px solid var(--code-border);
+    background-color: var(--fence-bg);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 15px 0;
+}
+.CodeMirror-lines { padding-left: 4px; }
+.code-tooltip { box-shadow: 0 1px 1px 0 rgba(0,28,36,.2); border-top: 1px solid var(--border-soft); }
+.md-lang { color: var(--accent); }
+
+#write pre.md-meta-block {
+    padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: var(--meta-bg);
+    border: 0;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    color: var(--quote-text);
+    margin-top: 0 !important;
+}
+.md-mathjax-midline { background: var(--meta-bg); }
+.md-tag { color: var(--accent); opacity: .7; }
+.task-list-item input { accent-color: var(--accent); }
+.md-task-list-item > input { margin-left: -1.3em; }
+
+/* ===================  SIDEBAR / OUTLINE  =================== */
+.sidebar-tabs { border-bottom: none; }
+#typora-sidebar, .mac-seamless-mode #typora-sidebar { background-color: var(--side-bar-bg-color); }
+.outline-title { color: var(--text-color); font-weight: 700; }
+.outline-item { border-radius: 4px; }
+/* 直接给标签上色并用 !important，覆盖 Typora 内建的 .outline-label 颜色（否则大纲会保持黑色）。
+   按 h1→h6 源序排列：深层标题同时命中多条规则，靠后者(更深一级)生效，自动各取本级颜色。 */
+.outline-content .outline-h1 .outline-label { color: var(--h1-color) !important; font-weight: 700; }
+.outline-content .outline-h2 .outline-label { color: var(--h2-color) !important; font-weight: 600; }
+.outline-content .outline-h3 .outline-label { color: var(--h3-color) !important; }
+.outline-content .outline-h4 .outline-label { color: var(--h4-color) !important; }
+.outline-content .outline-h5 .outline-label { color: var(--h5-color) !important; }
+.outline-content .outline-h6 .outline-label { color: var(--h6-color) !important; }
+.outline-item:hover { background-color: var(--outline-hover); }
+.outline-expander:before { color: var(--accent); }
+.outline-expander:hover:before, .outline-item-open > .outline-item > .outline-expander:before { color: var(--accent); }
+
+/* ===================  IN-DOCUMENT TOC  =================== */
+.md-toc { margin-top: 20px; padding-bottom: 20px; }
+.md-toc-content .md-toc-h1 a, .md-toc-content .md-toc-h1 .md-toc-inner { color: var(--h1-color) !important; font-weight: 700; }
+.md-toc-content .md-toc-h2 a, .md-toc-content .md-toc-h2 .md-toc-inner { color: var(--h2-color) !important; font-weight: 600; }
+.md-toc-content .md-toc-h3 a, .md-toc-content .md-toc-h3 .md-toc-inner { color: var(--h3-color) !important; }
+.md-toc-content .md-toc-h4 a, .md-toc-content .md-toc-h4 .md-toc-inner { color: var(--h4-color) !important; }
+.md-toc-content .md-toc-h5 a, .md-toc-content .md-toc-h5 .md-toc-inner { color: var(--h5-color) !important; }
+.md-toc-content .md-toc-h6 a, .md-toc-content .md-toc-h6 .md-toc-inner { color: var(--h6-color) !important; }
+
+/* ===================  MISC  =================== */
+header, .context-menu, .megamenu-content, footer { font-family: "Segoe UI","PingFang SC","Microsoft YaHei","Arial",sans-serif; }
+.file-node-content:hover .file-node-icon, .file-node-content:hover .file-node-open-state { visibility: visible; }
+#typora-quick-open { border: 1px solid var(--border-soft); background-color: var(--side-bar-bg-color); }
+#md-notification .btn { border: 0; }
+.dropdown-menu .divider { border-color: var(--border-soft); opacity: 0.6; }
+.on-focus-mode blockquote { border-left-color: var(--quote-border); }
